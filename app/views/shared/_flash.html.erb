@@ -1,0 +1,8 @@
+<% flash.each do |flash_type, message| %>
+  <div
+    class="<%= flash_classes(flash_type) %> px-4 py-2 rounded shadow z-50"
+    data-controller="flash"
+    >
+    <%= message %>
+  </div>
+<% end %>

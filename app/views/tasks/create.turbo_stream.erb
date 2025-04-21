@@ -1,0 +1,6 @@
+<% if @task.errors.any? %>
+<% else %>
+  <%= turbo_stream.append("category-#{@category.id}-tasks", render("tasks/task", task: @task, category: @category)) %>
+  <%= turbo_stream.update("task-form", render("tasks/form", task: @new_task, category: @category)) %>
+<% end %>
+<%= render_turbo_stream_flash_messages %>

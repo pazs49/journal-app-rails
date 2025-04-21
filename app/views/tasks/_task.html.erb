@@ -1,0 +1,20 @@
+<li id="task-<%= task.id %>">
+  <div class="card card-border bg-base-100 w-110 p-4">
+    <div class="flex flex-col w-full">
+      <div data-controller="inline-edit" class="flex justify-between w-full">
+        <div data-inline-edit-target="display" data-action="click->inline-edit#edit"><%= task.name %></div>
+        <%= form_with(model: task, url: category_task_path(category, task), method: :patch,  html: { class: "inline", "data-inline-edit-target": "form" }, local: false) do |form| %>
+          <%= form.text_field :name, value: task.name, data: { action: "blur->inline-edit#blur", inline_edit_target: "input" }, class: "hidden" %>
+        <% end %>
+      </div>
+      <div>
+        <%= task.due_date %>
+      </div>
+    </div>
+    <div class="self-end">
+      <%= link_to category_task_path(category, task), class: "btn btn-error btn-xs",  data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this task?" } do %>
+        <%= lucide_icon('trash-2') %>
+      <% end %>
+    </div>
+  </div>
+</li>

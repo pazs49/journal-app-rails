@@ -1,0 +1,13 @@
+<%= form_with(model: category, url: categories_path) do |form| %>
+  <div class="flex gap-1">
+    <div class="flex flex-col gap-1 w-96">
+      <%= form.text_field :name, class: "input w-full italic", placeholder: "Category name" %>
+      <%= form.text_field :description, class: "input w-full italic", placeholder: "Category description" %>
+    </div>
+    <div>
+      <%= button_tag type: "submit", class: "btn h-full" do %>
+        <%= lucide_icon('plus') %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

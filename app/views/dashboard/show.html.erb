@@ -1,0 +1,46 @@
+<div class="flex flex-col items-center h-screen mx-16">
+  <div class="flex justify-between w-full items-center mt-3">
+    <h1 class="text-2xl">Hey, <span class="font-bold"><%= current_user.nickname %></span></h1>
+    <h2 class="text-2xl font-bold">Journal</h2>
+    <div data-controller="profile-loader" data-action="mouseleave->profile-loader#unloadProfile">
+      <div data-action="mouseenter->profile-loader#loadProfile class="hover:bg-base-200 rounded p-2 cursor-pointer">
+        <%= lucide_icon('circle-user-round') %>
+        <turbo-frame id="profile" data-profile-loader-target="frame" ></turbo-frame>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3" id="category-form">
+    <%= render 'categories/form', category: Category.new %>
+  </div>
+
+  <div class="mt-3">
+    <button class="btn btn-primary" popovertarget="today-tasks-popup" style="anchor-name: --anchor-today-tasks;">
+      Today's Tasks
+    </button>
+    <div
+    popover
+    id="today-tasks-popup"
+    class="dropdown menu rounded-box bg-base-100 shadow-sm w-fit"
+    style="position-anchor: --anchor-today-tasks;"
+  >
+      <div class="flex-1 p-4">
+        <ul class="overflow-y-auto flex flex-col gap-2 mt-3 h-96 w-fit">
+          <% @today_tasks.each do |task| %>
+            <%= render 'tasks/task', task: task, category: task.category %>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="overflow-y-auto flex-1 p-4">
+    <ul class="flex flex-col gap-2 mt-3" id="categories">
+      <% if @categories.any? %>
+        <%= render @categories %>
+      <% else %>
+        <p class="text-center mt-3">No categories found, add one</p>
+      <% end %>
+    </ul>
+  </div>
+</div>

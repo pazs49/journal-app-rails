@@ -1,0 +1,7 @@
+<%= turbo_frame_tag "profile" do %>
+  <div class="fixed">
+    <div class="absolute right-[-3.5rem]">
+      <%= button_to 'Logout', destroy_user_session_path, method: :delete, class: "btn btn-error", data:{turbo:false}%>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,40 @@
+<% if category.persisted? %>
+  <li id="category-<%= category.id %>">
+    <div class="card card-border bg-base-100 w-110">
+      <div class="card-body flex">
+        <div>
+          <div data-controller="inline-edit" class="flex justify-between w-full">
+            <h2 data-inline-edit-target="display" data-action="click->inline-edit#edit" class="card-title"><%= category.name %></h2>
+            <%= form_with(model: category, url: category_path(category), method: :patch,  html: { class: "inline card-title", "data-inline-edit-target": "form" }, local: false) do |form| %>
+              <%= form.text_field :name, value: category.name, data: { action: "blur->inline-edit#blur", inline_edit_target: "input" }, class: "hidden" %>
+            <% end %>
+            <button class="btn btn-primary" popovertarget="category-popup-<%= category.id %>" style="anchor-name:--anchor-1">
+              <%= lucide_icon('maximize-2') %>
+            </button>
+          </div>
+
+          <div data-controller="inline-edit" class="flex justify-between w-full">
+            <p class="card-text italic" data-inline-edit-target="display" data-action="click->inline-edit#edit"><%= category.description %></p>
+            <%= form_with(model: category, url: category_path(category), method: :patch,  html: { class: "inline", "data-inline-edit-target": "form" }, local: false) do |form| %>
+              <%= form.text_field :description, value: category.description, data: { action: "blur->inline-edit#blur", inline_edit_target: "input" }, class: "hidden" %>
+            <% end %>
+          </div>
+        </div>
+        <div class="flex">
+          <%= link_to category_path(category), class: "btn btn-error btn-xs", data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } do %>
+            <%= lucide_icon('trash-2', class: "w-4 h-4") %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <div class="dropdown menu rounded-box bg-base-100 shadow-sm"
+      popover id="category-popup-<%= category.id %>" style="position-anchor:--anchor-1">
+      <%= render partial: 'tasks/form', locals: { task: Task.new, category: category } %>
+      <ul class="space-y-2 overflow-y-auto h-96" id="category-<%= category.id %>-tasks">
+        <% category.tasks.each do |task| %>
+          <%= render 'tasks/task', task: task, category: category %>
+        <% end %>
+      </ul>
+    </div>
+  </li>
+<% end %>

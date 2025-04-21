@@ -1,0 +1,2 @@
+<%= turbo_stream.replace("task-#{@task.id}", render("tasks/task", task: @task, category: @category)) %>
+<%= render_turbo_stream_flash_messages   %>
